@@ -1,0 +1,42 @@
+identity:
+  name: url_to_json
+  author: spork
+  label:
+    en_US: URL to JSON
+  description:
+    en_US: Render a public webpage and extract structured JSON matching a JSON Schema.
+description:
+  human:
+    en_US: Extract typed JSON matching your JSON Schema from any public URL via Spork POST /v1/extract (1 credit = $0.005).
+  llm: Render a public webpage and extract structured JSON matching the provided JSON Schema object (passed as a JSON string in schema_json). Returns extracted data JSON and credits_used.
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: Webpage URL
+    human_description:
+      en_US: Public https:// webpage URL to extract structured data from.
+    llm_description: Public https:// webpage URL to extract structured JSON from.
+    form: llm
+  - name: schema_json
+    type: string
+    required: true
+    label:
+      en_US: JSON Schema
+    human_description:
+      en_US: 'Valid JSON Schema object string, e.g. {"type":"object","properties":{"title":{"type":"string"}}}.'
+    llm_description: Valid JSON Schema object serialized as a JSON string describing the exact fields to extract.
+    form: llm
+  - name: instructions
+    type: string
+    required: false
+    label:
+      en_US: Extraction instructions
+    human_description:
+      en_US: Optional extraction hints or disambiguation instructions.
+    llm_description: Optional extra guidance for extracting fields from the page.
+    form: llm
+extra:
+  python:
+    source: tools/url_to_json.py

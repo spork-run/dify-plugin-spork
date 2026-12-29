@@ -1,0 +1,93 @@
+identity:
+  name: screenshot_website
+  author: spork
+  label:
+    en_US: Screenshot Website
+  description:
+    en_US: Capture a PNG, WebP, or JPEG screenshot of a public webpage URL or raw HTML snippet in headless Chromium.
+description:
+  human:
+    en_US: Capture a desktop, tablet, or mobile screenshot of any public URL or raw HTML snippet via Spork POST /v1/screenshot (1 credit = $0.005).
+  llm: Capture a PNG, WebP, or JPEG screenshot of a public webpage URL or raw HTML snippet in headless Chromium. Provide either url or html. Returns a signed download URL, content_type, output_bytes, and credits_used.
+parameters:
+  - name: url
+    type: string
+    required: false
+    label:
+      en_US: Webpage URL
+    human_description:
+      en_US: Public https:// URL to capture (provide either url or html).
+    llm_description: Public https:// webpage URL to capture. Required unless html is supplied.
+    form: llm
+  - name: html
+    type: string
+    required: false
+    label:
+      en_US: Raw HTML
+    human_description:
+      en_US: Raw HTML/CSS document to render and capture instead of a URL.
+    llm_description: Raw HTML + CSS snippet to render and screenshot instead of a URL.
+    form: llm
+  - name: viewport_preset
+    type: select
+    required: false
+    default: desktop
+    label:
+      en_US: Viewport preset
+    human_description:
+      en_US: Preset viewport size (desktop, tablet, or mobile).
+    llm_description: Preset viewport size, one of desktop, tablet, or mobile.
+    form: form
+    options:
+      - value: desktop
+        label:
+          en_US: Desktop (1440x900)
+      - value: tablet
+        label:
+          en_US: Tablet (768x1024)
+      - value: mobile
+        label:
+          en_US: Mobile (390x844)
+  - name: full_page
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Full page
+    human_description:
+      en_US: Capture the entire scrollable page rather than just the viewport.
+    llm_description: Set true to capture the full scrollable page height.
+    form: form
+  - name: type
+    type: select
+    required: false
+    default: png
+    label:
+      en_US: Image format
+    human_description:
+      en_US: Output image format (png, webp, or jpeg).
+    llm_description: Output image format, one of png, webp, or jpeg.
+    form: form
+    options:
+      - value: png
+        label:
+          en_US: PNG
+      - value: webp
+        label:
+          en_US: WebP
+      - value: jpeg
+        label:
+          en_US: JPEG
+  - name: block_banners
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Block cookie banners
+    human_description:
+      en_US: Hide cookie consent banners and overlays before capture.
+    llm_description: Hide cookie banners and overlays before capture (default true).
+    form: form
+extra:
+  python:
+    source: tools/screenshot_website.py

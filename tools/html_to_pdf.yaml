@@ -1,0 +1,76 @@
+identity:
+  name: html_to_pdf
+  author: spork
+  label:
+    en_US: HTML to PDF
+  description:
+    en_US: Render raw HTML/CSS or a public webpage URL into a print-ready A4 or Letter PDF in headless Chromium.
+description:
+  human:
+    en_US: Convert HTML/CSS or a live public webpage URL into a print-ready PDF via Spork POST /v1/pdf (1 credit = $0.005).
+  llm: Render raw HTML + CSS or a public webpage URL into a print-ready PDF using headless Chromium. Provide either html or url. Returns a signed PDF download URL, output_bytes, and credits_used.
+parameters:
+  - name: html
+    type: string
+    required: false
+    label:
+      en_US: HTML source
+    human_description:
+      en_US: Raw HTML + CSS document to print to PDF (provide either html or url).
+    llm_description: Raw HTML + CSS document to convert to PDF. Required unless url is provided.
+    form: llm
+  - name: url
+    type: string
+    required: false
+    label:
+      en_US: Webpage URL
+    human_description:
+      en_US: Public https:// webpage URL to print to PDF instead of raw HTML.
+    llm_description: Public https:// webpage URL to print to PDF instead of raw HTML.
+    form: llm
+  - name: format
+    type: select
+    required: false
+    default: a4
+    label:
+      en_US: Page format
+    human_description:
+      en_US: Paper size (a4, letter, legal, or a5).
+    llm_description: Paper size format, one of a4, letter, legal, or a5.
+    form: form
+    options:
+      - value: a4
+        label:
+          en_US: A4
+      - value: letter
+        label:
+          en_US: Letter
+      - value: legal
+        label:
+          en_US: Legal
+      - value: a5
+        label:
+          en_US: A5
+  - name: landscape
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Landscape
+    human_description:
+      en_US: Render pages in landscape orientation.
+    llm_description: Set true for landscape page orientation.
+    form: form
+  - name: print_background
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Print background graphics
+    human_description:
+      en_US: Include CSS background colors and images in the PDF.
+    llm_description: Set true to include CSS background colors and images (default true).
+    form: form
+extra:
+  python:
+    source: tools/html_to_pdf.py

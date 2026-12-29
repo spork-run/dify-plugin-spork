@@ -1,0 +1,54 @@
+identity:
+  name: url_to_markdown
+  author: spork
+  label:
+    en_US: URL to Markdown
+  description:
+    en_US: Convert any public webpage (including JS-rendered SPAs) or public PDF/DOCX/XLSX/CSV link into clean Markdown.
+description:
+  human:
+    en_US: Convert a webpage or public PDF/DOCX/XLSX/CSV document URL into token-efficient Markdown via Spork POST /v1/markdown (1 credit = $0.005).
+  llm: Convert a public webpage or document URL (PDF, DOCX, XLSX, CSV) into clean LLM-ready Markdown. Handles client-rendered JS sites in headless Chromium. Returns markdown text, signed URL, and credits_used.
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: URL
+    human_description:
+      en_US: Public https:// webpage or PDF/DOCX/XLSX/CSV document URL.
+    llm_description: Public https:// webpage or document URL to convert into Markdown.
+    form: llm
+  - name: only_main_content
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Main content only
+    human_description:
+      en_US: Strip navbars, footers, and cookie banners to keep only main article content.
+    llm_description: Set true to strip navigation, footers, and banners (recommended for webpages).
+    form: form
+  - name: source
+    type: select
+    required: false
+    default: auto
+    label:
+      en_US: Source mode
+    human_description:
+      en_US: Automatic detection, HTML browser page, or direct office/PDF document.
+    llm_description: Extraction mode, one of auto, page, or document.
+    form: form
+    options:
+      - value: auto
+        label:
+          en_US: Auto
+      - value: page
+        label:
+          en_US: Webpage (Chromium)
+      - value: document
+        label:
+          en_US: Document (PDF/DOCX/XLSX/CSV)
+extra:
+  python:
+    source: tools/url_to_markdown.py

@@ -1,0 +1,73 @@
+identity:
+  name: transcribe_audio
+  author: spork
+  label:
+    en_US: Transcribe Audio
+  description:
+    en_US: Transcribe or translate MP3, WAV, M4A, OGG, WebM, or FLAC audio with Whisper v3 Turbo.
+description:
+  human:
+    en_US: Transcribe or translate a public audio file URL to text, SRT, WebVTT, or timestamped JSON via Spork POST /v1/transcribe (1 credit/min).
+  llm: Transcribe or translate a public audio URL (MP3, WAV, M4A, OGG, WebM, FLAC) with Whisper v3 Turbo into plain text, SRT subtitles, WebVTT, or timestamped JSON.
+parameters:
+  - name: audio_url
+    type: string
+    required: true
+    label:
+      en_US: Audio URL
+    human_description:
+      en_US: Public https:// URL of the audio file (MP3, WAV, M4A, OGG, WebM, FLAC).
+    llm_description: Public https:// URL of the audio recording to transcribe.
+    form: llm
+  - name: response_format
+    type: select
+    required: false
+    default: json
+    label:
+      en_US: Output format
+    human_description:
+      en_US: Transcript output format (json, text, srt, or vtt).
+    llm_description: Output format, one of json, text, srt, or vtt.
+    form: form
+    options:
+      - value: json
+        label:
+          en_US: JSON
+      - value: text
+        label:
+          en_US: Plain Text
+      - value: srt
+        label:
+          en_US: SRT Subtitles
+      - value: vtt
+        label:
+          en_US: WebVTT Subtitles
+  - name: task
+    type: select
+    required: false
+    default: transcribe
+    label:
+      en_US: Task
+    human_description:
+      en_US: Transcribe in source language or translate to English.
+    llm_description: Either transcribe (original language) or translate (to English).
+    form: form
+    options:
+      - value: transcribe
+        label:
+          en_US: Transcribe
+      - value: translate
+        label:
+          en_US: Translate to English
+  - name: language
+    type: string
+    required: false
+    label:
+      en_US: Language hint (optional)
+    human_description:
+      en_US: Optional ISO-639-1 language code (e.g. en, es, fr, de, ja). Leave blank to auto-detect.
+    llm_description: Optional ISO-639-1 language code such as en, es, fr, or de.
+    form: llm
+extra:
+  python:
+    source: tools/transcribe_audio.py

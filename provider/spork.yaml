@@ -1,0 +1,35 @@
+identity:
+  author: spork
+  name: spork
+  label:
+    en_US: Spork Web & Media Tools
+  description:
+    en_US: "Stateless web, document, image, and audio tools via Spork API: screenshots, URL-to-Markdown, JSON extraction, HTML-to-PDF, background removal, image transforms, Whisper transcription, and FLUX.2 image generation."
+  icon: icon.svg
+  tags:
+    - productivity
+    - utilities
+    - image
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Spork API Key
+    placeholder:
+      en_US: sk_live_...
+    help:
+      en_US: Create a free Spork API key (500 free trial credits) in your Spork dashboard
+    url: https://spork.run/dashboard/keys
+tools:
+  - tools/screenshot_website.yaml
+  - tools/url_to_markdown.yaml
+  - tools/url_to_json.yaml
+  - tools/html_to_pdf.yaml
+  - tools/remove_background.yaml
+  - tools/transform_image.yaml
+  - tools/transcribe_audio.yaml
+  - tools/generate_image.yaml
+extra:
+  python:
+    source: provider/spork.py

@@ -1,0 +1,14 @@
+.git/
+.github/
+.venv/
+venv/
+tests/
+__pycache__/
+*.pyc
+*.pyo
+*.difypkg
+.pytest_cache/
+.env
+.gitignore
+.difyignore
+context7.json

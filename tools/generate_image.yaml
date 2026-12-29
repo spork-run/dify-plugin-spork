@@ -1,0 +1,80 @@
+identity:
+  name: generate_image
+  author: spork
+  label:
+    en_US: Generate Image (FLUX.2)
+  description:
+    en_US: Generate or edit images from a text prompt using FLUX.2 models (klein-4b, klein-9b, or dev).
+description:
+  human:
+    en_US: Generate high-resolution images with FLUX.2 via Spork POST /v1/image-generate (from 2 credits).
+  llm: Generate images from a text prompt using FLUX.2 (klein-4b, klein-9b, or dev). Supports aspect ratios and optional transparent backgrounds. Returns a signed image URL and credits_used.
+parameters:
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Prompt
+    human_description:
+      en_US: Detailed description of the image to generate.
+    llm_description: Detailed visual prompt describing the image to generate.
+    form: llm
+  - name: model
+    type: select
+    required: false
+    default: klein-4b
+    label:
+      en_US: FLUX.2 model
+    human_description:
+      en_US: Model tier (klein-4b fast/2 credits, klein-9b balanced, or dev highest fidelity).
+    llm_description: FLUX.2 model tier, one of klein-4b, klein-9b, or dev.
+    form: form
+    options:
+      - value: klein-4b
+        label:
+          en_US: FLUX.2 klein-4b (2 credits)
+      - value: klein-9b
+        label:
+          en_US: FLUX.2 klein-9b
+      - value: dev
+        label:
+          en_US: FLUX.2 dev
+  - name: aspect_ratio
+    type: select
+    required: false
+    default: "1:1"
+    label:
+      en_US: Aspect ratio
+    human_description:
+      en_US: Output aspect ratio.
+    llm_description: Aspect ratio such as 1:1, 16:9, 9:16, 4:3, or 3:2.
+    form: form
+    options:
+      - value: "1:1"
+        label:
+          en_US: Square (1:1)
+      - value: "16:9"
+        label:
+          en_US: Landscape (16:9)
+      - value: "9:16"
+        label:
+          en_US: Portrait (9:16)
+      - value: "4:3"
+        label:
+          en_US: Standard (4:3)
+      - value: "3:2"
+        label:
+          en_US: Photo (3:2)
+  - name: transparent_background
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Transparent background
+    human_description:
+      en_US: Generate a transparent PNG subject with no background.
+    llm_description: Set true to generate with a transparent PNG background.
+    form: form
+extra:
+  python:
+    source: tools/generate_image.py

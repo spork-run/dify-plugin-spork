@@ -1,0 +1,63 @@
+identity:
+  name: remove_background
+  author: spork
+  label:
+    en_US: Remove Background
+  description:
+    en_US: Remove image backgrounds to transparent PNG/WebP or composite onto a solid color or background image.
+description:
+  human:
+    en_US: Remove the background from a public image URL via Spork POST /v1/bg-remove (1 credit = $0.005).
+  llm: Remove the background from a public image URL to create a transparent PNG/WebP cutout, or composite it onto a solid hex bg_color. Returns a signed download URL and credits_used.
+parameters:
+  - name: image_url
+    type: string
+    required: true
+    label:
+      en_US: Image URL
+    human_description:
+      en_US: Public https:// URL of the source image.
+    llm_description: Public https:// URL of the source image to cut out.
+    form: llm
+  - name: format
+    type: select
+    required: false
+    default: png
+    label:
+      en_US: Output format
+    human_description:
+      en_US: Output format (png or webp for transparency, jpeg for solid fill).
+    llm_description: Output image format, one of png, webp, or jpeg.
+    form: form
+    options:
+      - value: png
+        label:
+          en_US: PNG (transparent)
+      - value: webp
+        label:
+          en_US: WebP (transparent)
+      - value: jpeg
+        label:
+          en_US: JPEG
+  - name: bg_color
+    type: string
+    required: false
+    label:
+      en_US: Background color (hex)
+    human_description:
+      en_US: Optional solid background hex color (e.g. #ffffff). Leave blank for transparency.
+    llm_description: Optional solid background hex color such as #ffffff; omit for transparent cutout.
+    form: llm
+  - name: crop
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Trim transparent margins
+    human_description:
+      en_US: Crop empty transparent margins tightly around the subject.
+    llm_description: Set true to trim empty transparent margins around the subject.
+    form: form
+extra:
+  python:
+    source: tools/remove_background.py

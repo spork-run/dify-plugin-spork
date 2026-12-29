@@ -1,0 +1,85 @@
+identity:
+  name: transform_image
+  author: spork
+  label:
+    en_US: Transform Image
+  description:
+    en_US: Resize, compress, convert (PNG/JPEG/WebP/AVIF), rotate, or 2x AI upscale an image in one call.
+description:
+  human:
+    en_US: Convert, resize, compress, or 2x AI-upscale a public image URL via Spork POST /v1/image (1 credit = $0.005).
+  llm: Transform a public image URL by converting format (png, jpeg, webp, avif), resizing width/height, adjusting compression quality, or running 2x AI upscaling. Returns a signed URL and credits_used.
+parameters:
+  - name: image_url
+    type: string
+    required: true
+    label:
+      en_US: Image URL
+    human_description:
+      en_US: Public https:// URL of the image to transform.
+    llm_description: Public https:// URL of the source image to transform.
+    form: llm
+  - name: format
+    type: select
+    required: false
+    default: webp
+    label:
+      en_US: Target format
+    human_description:
+      en_US: Target image format (webp, avif, png, or jpeg).
+    llm_description: Target output format, one of webp, avif, png, or jpeg.
+    form: form
+    options:
+      - value: webp
+        label:
+          en_US: WebP
+      - value: avif
+        label:
+          en_US: AVIF
+      - value: png
+        label:
+          en_US: PNG
+      - value: jpeg
+        label:
+          en_US: JPEG
+  - name: width
+    type: number
+    required: false
+    label:
+      en_US: Width (px)
+    human_description:
+      en_US: Optional target width in pixels (1-4096).
+    llm_description: Optional target width in pixels (1 to 4096).
+    form: llm
+  - name: height
+    type: number
+    required: false
+    label:
+      en_US: Height (px)
+    human_description:
+      en_US: Optional target height in pixels (1-4096).
+    llm_description: Optional target height in pixels (1 to 4096).
+    form: llm
+  - name: quality
+    type: number
+    required: false
+    default: 82
+    label:
+      en_US: Quality (1-100)
+    human_description:
+      en_US: Compression quality from 1 to 100.
+    llm_description: Compression quality integer from 1 to 100 (default 82).
+    form: form
+  - name: upscale
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: 2x AI upscale
+    human_description:
+      en_US: Apply 2x AI super-resolution upscaling.
+    llm_description: Set true to run 2x AI super-resolution upscaling.
+    form: form
+extra:
+  python:
+    source: tools/transform_image.py
